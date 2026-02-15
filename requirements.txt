@@ -1,0 +1,7 @@
+Flask
+Werkzeug
+openai-whisper
+torch
+torchaudio
+python-dotenv
+ollama

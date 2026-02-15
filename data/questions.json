@@ -1,0 +1,42 @@
+{
+    "questions": [
+        {
+            "id": "q001",
+            "category": "leadership",
+            "question": "Tell me about a time when you had to lead a team through a challenging project. How did you motivate your team and what was the outcome?",
+            "difficulty": "medium",
+            "used": true
+        },
+        {
+            "id": "q002",
+            "category": "conflict",
+            "question": "Describe a situation where you had a disagreement with a colleague or team member. How did you handle it and what did you learn from the experience?",
+            "difficulty": "medium",
+            "used": true
+        },
+        {
+            "id": "q003",
+            "category": "failure",
+            "question": "Tell me about a significant failure or mistake you've made in your professional career. How did you handle it and what did you learn?",
+            "difficulty": "hard"
+        },
+        {
+            "id": "q004",
+            "category": "ownership",
+            "question": "Describe a time when you took ownership of a project or situation that wasn't officially your responsibility. What motivated you to step up?",
+            "difficulty": "medium"
+        },
+        {
+            "id": "q005",
+            "category": "leadership",
+            "question": "How do you approach developing leadership skills in others? Give an example of how you've mentored or coached someone successfully.",
+            "difficulty": "hard"
+        },
+        {
+            "id": "q006",
+            "category": "conflict",
+            "question": "Tell me about a time when you had to deliver difficult feedback to someone. How did you prepare for the conversation and what was the result?",
+            "difficulty": "easy"
+        }
+    ]
+}
