@@ -5,7 +5,8 @@ import whisper
 import json
 import sys
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from evaluators.ai_evaluator import AIEvaluator
+from evaluators.behavioral_agent import BehavioralAgent
+from evaluators.coding_agent import CodingAgent
 import ffmpeg
 
 # Get project root directory
@@ -23,16 +24,65 @@ app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
 # Create uploads directory if it doesn't exist
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-# Initialize AI Evaluator
-ai_evaluator = AIEvaluator()
+# Initialize Behavioral Agent
+behavioral_agent = BehavioralAgent()
+
+# Initialize Coding Agent
+coding_agent = CodingAgent()
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 @app.route('/')
 def serve_index():
-    """Serve the main HTML page"""
+    """Serve the main landing page"""
     return render_template('index.html')
+
+@app.route('/behavioral')
+def serve_behavioral():
+    """Serve the behavioral interview practice page"""
+    return render_template('behavioral.html')
+
+@app.route('/dsa')
+def serve_dsa():
+    """Serve the DSA interview page"""
+    return render_template('dsa.html')
+
+@app.route('/api/dsa', methods=['POST'])
+def dsa_message():
+    """POST endpoint for DSA interview messages"""
+    data = request.get_json()
+    
+    if not data or 'message' not in data:
+        return jsonify({'error': 'Message is required'}), 400
+    
+    user_message = data['message']
+    action = data.get('action', 'answer')  # 'start' or 'answer'
+    topic = data.get('topic', 'general')
+    
+    try:
+        if action == 'start':
+            # Start a new interview session
+            result = coding_agent.start_interview(topic)
+            return jsonify({
+                'response': result.get('question', result.get('response', '')),
+                'status': result.get('status', 'success')
+            })
+        else:
+            # Process the candidate's answer
+            result = coding_agent.process_answer(user_message)
+            
+            return jsonify({
+                'response': result.get('response', ''),
+                'status': result.get('status', 'success')
+            })
+            
+    except Exception as e:
+        return jsonify({
+            'error': str(e),
+            'response': 'I encountered an error. Please try again.',
+            'status': 'error'
+        }), 500
 
 @app.route('/question/next', methods=['GET'])
 def get_text():
@@ -107,8 +157,8 @@ def process_answer():
         result = model.transcribe(file_path,fp16=False)
         transcription = result['text']
         
-        # Evaluate the transcription using AI evaluator
-        evaluation = ai_evaluator.evaluate_answer(question_text, transcription, question_category)
+        # Evaluate the transcription using behavioral agent
+        evaluation = behavioral_agent.evaluate_answer(question_text, transcription, question_category)
         
     except Exception as e:
         return jsonify({
@@ -139,8 +189,8 @@ def process_answer_test():
         result = model.transcribe(file_path, fp16=False)
         transcription = result['text']
 
-        # Evaluate the transcription using AI evaluator
-        evaluation = ai_evaluator.evaluate_answer(question_text, transcription, question_category)
+        # Evaluate the transcription using behavioral agent
+        evaluation = behavioral_agent.evaluate_answer(question_text, transcription, question_category)
     except Exception as e:
         print(f'Audio processing failed: {str(e)}. Please ensure FFmpeg is installed.')
         return

@@ -3,9 +3,9 @@ import json
 import os
 from typing import Dict, List, Any
 
-class AIEvaluator:
+class BehavioralAgent:
     def __init__(self, model_name="llama3.2"):
-        """Initialize the AI evaluator with Ollama"""
+        """Initialize the behavioral agent with Ollama"""
         self.model_name = model_name
         # You can specify different models like "llama3.2", "mistral", "codellama", etc.
         # Make sure the model is pulled in Ollama: ollama pull llama3.2

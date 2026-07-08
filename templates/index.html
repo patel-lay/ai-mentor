@@ -3,286 +3,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Mentor - Interview Practice</title>
+    <title>AI Mentor</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #f5f5f5;
-        }
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: #333;
-            text-align: center;
-        }
-        .question-box {
-            background: #f8f9fa;
-            border: 1px solid #dee2e6;
-            border-radius: 8px;
-            padding: 20px;
-            margin: 20px 0;
-            min-height: 100px;
-        }
-        .question-text {
-            font-size: 18px;
-            color: #495057;
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        .controls {
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
             display: flex;
-            gap: 10px;
-            margin: 20px 0;
+            align-items: center;
             justify-content: center;
-        }
-        button {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: background-color 0.3s;
-        }
-        #getQuestionBtn {
-            background-color: #007bff;
-            color: white;
-        }
-        #getQuestionBtn:hover {
-            background-color: #0056b3;
-        }
-        #startRecordingBtn {
-            background-color: #28a745;
-            color: white;
-        }
-        #startRecordingBtn:hover {
-            background-color: #218838;
-        }
-        #stopRecordingBtn {
-            background-color: #dc3545;
-            color: white;
-        }
-        #stopRecordingBtn:hover {
-            background-color: #c82333;
-        }
-        button:disabled {
-            background-color: #6c757d;
-            cursor: not-allowed;
-        }
-        .recording-indicator {
-            display: none;
-            text-align: center;
-            margin: 10px 0;
-            color: #dc3545;
-            font-weight: bold;
-        }
-        .recording-indicator.active {
-            display: block;
-            animation: pulse 1.5s infinite;
-        }
-        @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.5; }
-            100% { opacity: 1; }
-        }
-        .dialogue-box {
-            display: none;
-            background: #d4edda;
-            border: 1px solid #c3e6cb;
-            border-radius: 8px;
             padding: 20px;
-            margin: 20px 0;
         }
-        .dialogue-box.show {
-            display: block;
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
         }
-        .dialogue-title {
-            font-weight: bold;
-            color: #155724;
+
+        h1 {
+            font-size: 48px;
             margin-bottom: 10px;
+            color: #333;
+            font-weight: 700;
         }
-        .dialogue-content {
-            color: #155724;
-            white-space: pre-wrap;
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
         }
-        .error {
-            background: #f8d7da;
-            border-color: #f5c6cb;
-            color: #721c24;
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .nav-button {
+            padding: 20px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            color: white;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .behavioral-button {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        }
+
+        .behavioral-button:hover {
+            background: linear-gradient(135deg, #0056b3 0%, #004494 100%);
+        }
+
+        .chat-button {
+            background: linear-gradient(135deg, #19c37d 0%, #1a7f5a 100%);
+        }
+
+        .chat-button:hover {
+            background: linear-gradient(135deg, #1a7f5a 0%, #146643 100%);
+        }
+
+        .icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        .description {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #888;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>AI Mentor - Interview Practice</h1>
+        <h1>AI Mentor</h1>
+        <p class="subtitle">Your personal interview preparation assistant</p>
         
-        <div class="question-box">
-            <p class="question-text" id="questionText">Click "Get Next Question" to start your interview practice</p>
-        </div>
-
-        <div class="controls">
-            <button id="getQuestionBtn">Get Next Question</button>
-            <button id="startRecordingBtn" disabled>Start Recording</button>
-            <button id="stopRecordingBtn" disabled>Stop Recording</button>
-        </div>
-
-        <div class="recording-indicator" id="recordingIndicator">
-            🎤 Recording in progress...
-        </div>
-
-        <div class="dialogue-box" id="dialogueBox">
-            <div class="dialogue-title">Server Response</div>
-            <div class="dialogue-content" id="dialogueContent"></div>
+        <div class="button-container">
+            <a href="/behavioral" class="nav-button behavioral-button">
+                <span class="icon">🎯</span>
+                Behavioral Interview Practice
+            </a>
+            <p class="description">Practice answering behavioral questions with AI feedback</p>
+            
+            <a href="/dsa" class="nav-button chat-button">
+                <span class="icon">💬</span>
+                DSA Interview Practice
+            </a>
+            <p class="description">Practice DSA questions with AI interviewer</p>
         </div>
     </div>
-
-    <script>
-        let mediaRecorder;
-        let audioChunks = [];
-        let currentQuestionId = null;
-        let currentQuestionText = null;
-        let currentQuestionCategory = null;
-        let isRecording = false;
-
-        // DOM elements
-        const getQuestionBtn = document.getElementById('getQuestionBtn');
-        const startRecordingBtn = document.getElementById('startRecordingBtn');
-        const stopRecordingBtn = document.getElementById('stopRecordingBtn');
-        const questionText = document.getElementById('questionText');
-        const recordingIndicator = document.getElementById('recordingIndicator');
-        const dialogueBox = document.getElementById('dialogueBox');
-        const dialogueContent = document.getElementById('dialogueContent');
-
-        // Get next question from API
-        async function getNextQuestion() {
-            try {
-                const response = await fetch('/question/next');
-                const data = await response.json();
-                
-                if (response.ok) {
-                    currentQuestionId = data.question.id;
-                    currentQuestionText = data.question.question;
-                    currentQuestionCategory = data.question.category;
-                    questionText.textContent = data.question.question;
-                    startRecordingBtn.disabled = false;
-                    hideDialogue();
-                } else {
-                    showDialogue('Error getting question: ' + (data.error || 'Unknown error'), true);
-                }
-            } catch (error) {
-                showDialogue('Error connecting to server: ' + error.message, true);
-            }
-        }
-
-        // Start recording
-        async function startRecording() {
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                mediaRecorder = new MediaRecorder(stream);
-                audioChunks = [];
-
-                mediaRecorder.ondataavailable = (event) => {
-                    audioChunks.push(event.data);
-                };
-
-                mediaRecorder.onstop = async () => {
-                    const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
-                    await sendAudioToServer(audioBlob);
-                };
-
-                mediaRecorder.start();
-                isRecording = true;
-                updateRecordingUI();
-            } catch (error) {
-                showDialogue('Error accessing microphone: ' + error.message, true);
-            }
-        }
-
-        // Stop recording
-        function stopRecording() {
-            if (mediaRecorder && isRecording) {
-                mediaRecorder.stop();
-                mediaRecorder.stream.getTracks().forEach(track => track.stop());
-                isRecording = false;
-                updateRecordingUI();
-            }
-        }
-
-        // Send audio to server
-        async function sendAudioToServer(audioBlob) {
-            if (!currentQuestionId) {
-                showDialogue('No question selected. Please get a question first.', true);
-                return;
-            }
-
-            const formData = new FormData();
-            formData.append('audio_file', audioBlob, 'recording.wav');
-            formData.append('question_id', currentQuestionId);
-            formData.append('question_text', currentQuestionText);
-            formData.append('question_category', currentQuestionCategory);
-
-            try {
-                const response = await fetch('/answer', {
-                    method: 'POST',
-                    body: formData
-                });
-
-                const data = await response.json();
-                
-                if (response.ok) {
-                    showDialogue(`Success!\n\nQuestion ID: ${data.question_id}\nTranscription: ${data.transcription}\n\nEvaluation:\nScores: ${JSON.stringify(data.evaluation.scores, null, 2)}\nStrengths: ${data.evaluation.strengths.join(', ')}\nSuggestions: ${data.evaluation.suggestions.join(', ')}\nStatus: ${data.status}`, false);
-                } else {
-                    showDialogue('Error processing answer: ' + (data.error || 'Unknown error'), true);
-                }
-            } catch (error) {
-                showDialogue('Error connecting to server: ' + error.message, true);
-            }
-        }
-
-        // Update UI based on recording state
-        function updateRecordingUI() {
-            if (isRecording) {
-                startRecordingBtn.disabled = true;
-                stopRecordingBtn.disabled = false;
-                recordingIndicator.classList.add('active');
-            } else {
-                startRecordingBtn.disabled = false;
-                stopRecordingBtn.disabled = true;
-                recordingIndicator.classList.remove('active');
-            }
-        }
-
-        // Show dialogue box
-        function showDialogue(message, isError = false) {
-            dialogueContent.textContent = message;
-            dialogueBox.classList.add('show');
-            if (isError) {
-                dialogueBox.classList.add('error');
-            } else {
-                dialogueBox.classList.remove('error');
-            }
-        }
-
-        // Hide dialogue box
-        function hideDialogue() {
-            dialogueBox.classList.remove('show');
-        }
-
-        // Event listeners
-        getQuestionBtn.addEventListener('click', getNextQuestion);
-        startRecordingBtn.addEventListener('click', startRecording);
-        stopRecordingBtn.addEventListener('click', stopRecording);
-
-        // Check for browser compatibility
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            showDialogue('Your browser does not support audio recording. Please use a modern browser.', true);
-            startRecordingBtn.disabled = true;
-        }
-    </script>
 </body>
 </html>
