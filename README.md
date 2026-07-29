@@ -2,31 +2,42 @@
 
 A professional interview practice platform with AI-powered feedback for behavioral interviews.
 
-## 🏗️ Project Structure
+## 🔄 Interview Flow
 
+```mermaid
+flowchart TD
+
+    User --> StateMachine
+
+    StateMachine --> QuestionGeneratorAgent
+
+    StateMachine --> ConversationSummarizerAgent
+
+    StateMachine --> InterviewerAgent
+
+    StateMachine --> EvaluationAgent
+
+    StateMachine --> |End of interview |FeedbackGeneratorAgent
 ```
-ai-mentor/
-├── src/                          # Source code
-│   ├── api/                       # Flask API endpoints
-│   │   └── app.py               # Main Flask application
-│   ├── evaluators/               # AI evaluation modules
-│   │   └── ai_evaluator.py     # Ollama-based AI evaluator
-│   ├── models/                   # Data models
-│   │   └── question.py         # Question data model
-│   ├── services/                 # Business logic
-│   │   └── question_service.py  # Question management service
-│   └── config.py               # Configuration settings
-├── templates/                    # HTML templates
-│   └── index.html              # Frontend interface
-├── data/                        # Data files
-│   └── questions.json           # Interview questions
-├── uploads/                     # User uploaded files
-├── tests/                       # Test files
-│   └── test_ai_evaluator.py    # AI evaluator tests
-├── main.py                      # Application entry point
-├── requirements.txt              # Python dependencies
-└── README.md                    # This file
-```
+
+**Process Overview:**
+
+**Behavioral Interviews:**
+1. **Question Selection**: System retrieves unused behavioral interview questions
+2. **Audio Recording**: User records their answer via browser interface
+3. **Transcription**: Whisper AI converts speech to text
+4. **AI Evaluation**: Local Ollama model analyzes the response
+5. **Structured Feedback**: Provides scores, strengths, weaknesses, and suggestions
+
+**Technical Interviews:**
+1. **Problem Generator**: Creates coding problem based on topic (Arrays, Strings, Hash Map, etc.)
+2. **Multi-Agent Conversation Loop** (continues until interview ends):
+   - **Interviewer Agent** (qwen2.5-coder:14b): Generates questions based on evaluation and state
+   - **Evaluator Agent** (qwen2.5-coder:14b): Analyzes candidate responses for understanding, approach, coding quality
+   - **State Machine Agent**: Manages stage transitions (UNDERSTANDING → APPROACH → CODING → TESTING → FEEDBACK)
+3. **Structured Feedback**: Provided when conversation ends, evaluating technical depth, problem-solving, and communication
+
+**Performance Summary**: Aggregates feedback across all behavioral and technical interviews
 
 ## 🚀 Quick Start
 
